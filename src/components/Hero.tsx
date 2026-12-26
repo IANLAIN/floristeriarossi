@@ -8,7 +8,7 @@ import { getButtonClasses } from './ui/Button'
 
 function Hero() {
   return (
-    <section className="relative isolate flex min-h-[calc(100dvh-3.5rem)] w-full items-center justify-center overflow-hidden bg-background text-center sm:min-h-[calc(100dvh-5.5rem)]">
+    <section className="relative isolate flex min-h-[calc(100dvh-3.5rem)] w-full flex-1 items-center justify-center overflow-hidden bg-background text-center sm:min-h-[calc(100dvh-5.5rem)]">
       <div className="absolute inset-0">
         <picture className="block h-full w-full">
           <source
