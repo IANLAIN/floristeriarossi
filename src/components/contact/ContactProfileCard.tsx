@@ -44,7 +44,7 @@ function ContactProfileCard({ profile }: ContactProfileCardProps) {
             aria-label={`Contactar a ${profile.name} por WhatsApp`}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent text-white transition-colors hover:bg-accent-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
-            <MessageCircle className="h-5 w-5" />
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
           </a>
           <a
             href={profile.instagram}
@@ -53,7 +53,7 @@ function ContactProfileCard({ profile }: ContactProfileCardProps) {
             aria-label={`Ver Instagram de ${profile.name}`}
             className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-primary transition-colors hover:bg-secondary-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            <Instagram className="h-5 w-5" />
+            <Instagram className="h-5 w-5" aria-hidden="true" />
           </a>
         </div>
 

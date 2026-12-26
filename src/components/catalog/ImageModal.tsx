@@ -83,7 +83,7 @@ function ImageModal({
           className="pointer-events-auto h-10 w-10 rounded-full p-0 shadow-lg sm:h-11 sm:w-11"
           aria-label="Cerrar imagen ampliada"
         >
-          <X className="h-5 w-5" />
+          <X className="h-5 w-5" aria-hidden="true" />
         </Button>
       </div>
 
@@ -95,7 +95,7 @@ function ImageModal({
             aria-label="Ver arreglo anterior"
             className="absolute left-2 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-black/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-5 sm:h-11 sm:w-11"
           >
-            <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
+            <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -103,7 +103,7 @@ function ImageModal({
             aria-label="Ver siguiente arreglo"
             className="absolute right-2 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white transition-colors hover:bg-black/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-5 sm:h-11 sm:w-11"
           >
-            <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
+            <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
           </button>
         </>
       )}
@@ -111,7 +111,7 @@ function ImageModal({
       <img
         key={product.id}
         src={assetUrl(product.image)}
-        alt={product.name}
+        alt={`${product.name} — Arreglo floral de Floristería Rossi`}
         decoding="async"
         className="h-auto max-h-[70dvh] w-auto max-w-[calc(100vw-4.5rem)] rounded-xl object-contain shadow-2xl sm:max-h-[76dvh] sm:max-w-[80vw]"
       />
@@ -132,7 +132,7 @@ function ImageModal({
             className: 'shrink-0 px-3.5 py-2 text-xs sm:px-4 sm:text-sm',
           })}
         >
-          <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+          <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
           Pedir este arreglo
         </a>
       </div>

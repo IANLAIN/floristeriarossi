@@ -30,7 +30,7 @@ function ProductCard({ product, onImageClick, priority = false }: ProductCardPro
         ) : (
           <img
             src={assetUrl(product.thumbnail)}
-            alt={product.name}
+            alt={`${product.name} — Arreglo floral de Floristería Rossi`}
             loading={priority ? 'eager' : 'lazy'}
             decoding={priority ? 'sync' : 'async'}
             {...(priority ? { fetchpriority: 'high' as const } : {})}
@@ -70,7 +70,7 @@ function ProductCard({ product, onImageClick, priority = false }: ProductCardPro
               'mt-auto min-h-10 w-full gap-1.5 px-3 py-2 text-xs active:scale-[0.98] sm:min-h-11 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm',
           })}
         >
-          <MessageCircle className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+          <MessageCircle className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
           <span className="sm:hidden">Pedir</span>
           <span className="hidden sm:inline">Pedir por WhatsApp</span>
         </a>

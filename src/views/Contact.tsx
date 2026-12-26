@@ -14,6 +14,7 @@ function Contact() {
   return (
     <section className="container-page flex flex-col items-center py-8 text-center sm:py-14 lg:py-16">
       <SectionHeading
+        as="h1"
         title="Contáctanos"
         subtitle="Estamos listos para ayudarte a elegir el arreglo ideal."
       />

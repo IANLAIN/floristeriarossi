@@ -45,7 +45,7 @@ function Hero() {
               })}
             >
               Ver catálogo
-              <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
+              <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             </Link>
 
             <a
@@ -54,7 +54,7 @@ function Hero() {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-accent-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-h-12 sm:px-7 sm:py-3.5 sm:text-base"
             >
-              <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />
+              <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               WhatsApp
             </a>
 
@@ -64,7 +64,7 @@ function Hero() {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border-2 border-primary bg-white/85 px-6 py-2.5 text-sm font-semibold text-primary transition-all duration-300 hover:bg-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:min-h-12 sm:px-7 sm:py-3.5 sm:text-base"
             >
-              <Instagram className="h-4 w-4 sm:h-5 sm:w-5" />
+              <Instagram className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               Instagram
             </a>
           </div>

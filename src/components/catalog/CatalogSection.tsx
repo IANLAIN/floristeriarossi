@@ -21,6 +21,7 @@ function CatalogSection() {
   return (
     <section id="catalogo" className="container-page py-8 text-center sm:py-14 lg:py-16">
       <SectionHeading
+        as="h1"
         eyebrow="Catálogo"
         title="Nuestros diseños florales"
         subtitle="Explora nuestras creaciones y consulta tu favorito por WhatsApp."
@@ -35,12 +36,12 @@ function CatalogSection() {
         />
       </div>
 
-      <p className="mt-3.5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-neutral-500 sm:mt-4 sm:text-sm">
+      <p className="mt-3.5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-neutral-600 sm:mt-4 sm:text-sm">
         <span>
           {activeCategoryLabel} · {filteredProducts.length}{' '}
           {filteredProducts.length === 1 ? 'diseño' : 'diseños'}
         </span>
-        <span aria-hidden="true" className="text-neutral-300">
+        <span aria-hidden="true" className="text-neutral-400">
           ·
         </span>
         <span className="inline-flex items-center gap-1 text-primary/80">
