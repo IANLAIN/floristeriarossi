@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { CATEGORIES, PRODUCTS } from '../constants/data'
-import type { Category, Product, FilterValue } from '../types/catalog'
+import type { Category, Product, FilterValue, CategoryId } from '../types/catalog'
 
 export type { FilterValue }
 
@@ -19,16 +20,16 @@ export interface CatalogFilters {
   filteredProducts: Product[]
   /** Etiqueta legible de la categoría activa. */
   activeCategoryLabel: string
-  /** Cambia la categoría activa. */
+  /** Cambia la categoría activa (reemplaza la entrada del historial). */
   setActiveCategory: (value: FilterValue) => void
 }
 
 /**
  * Hook de responsabilidad única: gestiona el estado del filtro por categoría
- * y calcula los productos visibles. Mantiene la UI libre de lógica compleja.
+ * sincronizado con el query param `?categoria=` (con replace) y calcula los productos visibles.
  */
 export function useCatalogFilters(): CatalogFilters {
-  const [activeCategory, setActiveCategory] = useState<FilterValue>('all')
+  const [searchParams, setSearchParams] = useSearchParams()
 
   const categories = useMemo<CategoryWithCount[]>(
     () =>
@@ -37,6 +38,32 @@ export function useCatalogFilters(): CatalogFilters {
         count: PRODUCTS.filter((p) => p.categoryId === category.id).length,
       })).filter((category) => category.count > 0),
     [],
+  )
+
+  const validCategoryIds = useMemo(
+    () => new Set<CategoryId>(categories.map((category) => category.id)),
+    [categories],
+  )
+
+  const activeCategory = useMemo<FilterValue>(() => {
+    const param = searchParams.get('categoria')
+    if (param && validCategoryIds.has(param as CategoryId)) {
+      return param as CategoryId
+    }
+    return 'all'
+  }, [searchParams, validCategoryIds])
+
+  const setActiveCategory = useCallback(
+    (value: FilterValue) => {
+      const next = new URLSearchParams(searchParams)
+      if (value === 'all') {
+        next.delete('categoria')
+      } else {
+        next.set('categoria', value)
+      }
+      setSearchParams(next, { replace: true })
+    },
+    [searchParams, setSearchParams],
   )
 
   const filteredProducts = useMemo(() => {
