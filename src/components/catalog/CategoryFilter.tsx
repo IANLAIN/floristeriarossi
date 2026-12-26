@@ -29,7 +29,7 @@ function CategoryFilter({
   )
 
   return (
-    <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+    <div className="-mx-4 flex flex-nowrap justify-start gap-1.5 overflow-x-auto px-4 pb-1.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-2 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden">
       {options.map((option) => {
         const isActive = activeCategory === option.id
         return (
@@ -38,7 +38,7 @@ function CategoryFilter({
             type="button"
             onClick={() => onChange(option.id)}
             aria-pressed={isActive}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-4 sm:py-2 sm:text-sm ${
+            className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:min-h-10 sm:px-4 sm:py-2 sm:text-sm ${
               isActive
                 ? 'border-primary bg-primary text-white shadow-soft'
                 : 'border-primary/15 bg-white text-primary hover:border-primary/30 hover:bg-primary/5'

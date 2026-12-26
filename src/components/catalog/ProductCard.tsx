@@ -62,15 +62,17 @@ function ProductCard({ product, onImageClick, priority = false }: ProductCardPro
           href={buildWhatsAppLink(product.name)}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={`Pedir ${product.name} por WhatsApp`}
           className={getButtonClasses({
             variant: 'primary',
             size: 'sm',
             className:
-              'mt-auto w-full gap-1.5 px-2.5 py-2 text-[11px] active:scale-[0.98] min-[400px]:text-xs sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm',
+              'mt-auto min-h-10 w-full gap-1.5 px-3 py-2 text-xs active:scale-[0.98] sm:min-h-11 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm',
           })}
         >
           <MessageCircle className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-          <span className="truncate">Pedir por WhatsApp</span>
+          <span className="sm:hidden">Pedir</span>
+          <span className="hidden sm:inline">Pedir por WhatsApp</span>
         </a>
       </div>
     </article>
