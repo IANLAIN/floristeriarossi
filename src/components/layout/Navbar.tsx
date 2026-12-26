@@ -20,7 +20,7 @@ function Navbar() {
           aria-label="Ir al inicio"
         >
           <img
-            src={assetUrl('/assets/images/hummingbird.png')}
+            src={assetUrl('/assets/images/hummingbird.webp')}
             alt=""
             width="28"
             height="28"

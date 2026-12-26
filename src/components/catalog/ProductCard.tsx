@@ -1,4 +1,5 @@
-import { Maximize2, MessageCircle } from 'lucide-react'
+import { useState } from 'react'
+import { Flower2, Maximize2, MessageCircle } from 'lucide-react'
 import type { Product } from '../../types/catalog'
 import { assetUrl } from '../../utils/assets'
 import { buildWhatsAppLink } from '../../utils/whatsapp'
@@ -7,9 +8,12 @@ import { getButtonClasses } from '../ui/Button'
 interface ProductCardProps {
   product: Product
   onImageClick: (product: Product) => void
+  priority?: boolean
 }
 
-function ProductCard({ product, onImageClick }: ProductCardProps) {
+function ProductCard({ product, onImageClick, priority = false }: ProductCardProps) {
+  const [hasImageError, setHasImageError] = useState(false)
+
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-primary/10 bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-card sm:rounded-2xl">
       <button
@@ -18,15 +22,24 @@ function ProductCard({ product, onImageClick }: ProductCardProps) {
         className="relative block aspect-square w-full cursor-zoom-in overflow-hidden bg-background-alt text-left transition-transform active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
         aria-label={`Ver arreglo completo: ${product.name}`}
       >
-        <img
-          src={assetUrl(product.image)}
-          alt={product.name}
-          loading="lazy"
-          decoding="async"
-          width="800"
-          height="800"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+        {hasImageError ? (
+          <span className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-primary/60">
+            <Flower2 className="h-8 w-8" aria-hidden="true" />
+            <span className="text-xs">Vista no disponible</span>
+          </span>
+        ) : (
+          <img
+            src={assetUrl(product.thumbnail)}
+            alt={product.name}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding={priority ? 'sync' : 'async'}
+            {...(priority ? { fetchpriority: 'high' as const } : {})}
+            width="560"
+            height="560"
+            onError={() => setHasImageError(true)}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        )}
         <span
           aria-hidden="true"
           className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2 py-1.5 text-[11px] font-medium text-white/95 shadow-sm backdrop-blur-[2px] transition-all duration-300 sm:bottom-2.5 sm:right-2.5 sm:px-2.5 sm:group-hover:bg-primary/90"

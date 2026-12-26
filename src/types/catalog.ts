@@ -15,6 +15,7 @@ export interface Product {
   id: string
   name: string
   image: string
+  thumbnail: string
   categoryId: CategoryId
 }
 
