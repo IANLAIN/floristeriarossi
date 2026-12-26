@@ -2,9 +2,9 @@ import { Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import MainLayout from './layouts/MainLayout'
 import PageLoader from './components/common/PageLoader'
+import Home from './views/Home'
 import { checkForUpdates, lazyWithReload } from './utils/versionCheck'
 
-const Home = lazyWithReload(() => import('./views/Home'))
 const Catalog = lazyWithReload(() => import('./views/Catalog'))
 const Contact = lazyWithReload(() => import('./views/Contact'))
 
