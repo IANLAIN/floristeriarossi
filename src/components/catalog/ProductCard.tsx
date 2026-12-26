@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Flower2, Maximize2, MessageCircle } from 'lucide-react'
 import type { Product } from '../../types/catalog'
 import { assetUrl } from '../../utils/assets'
@@ -12,7 +12,15 @@ interface ProductCardProps {
 }
 
 function ProductCard({ product, onImageClick, priority = false }: ProductCardProps) {
+  const imgRef = useRef<HTMLImageElement>(null)
   const [hasImageError, setHasImageError] = useState(false)
+  const [isLoaded, setIsLoaded] = useState(priority)
+
+  useEffect(() => {
+    if (priority || imgRef.current?.complete) {
+      setIsLoaded(true)
+    }
+  }, [priority, product.thumbnail])
 
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-primary/10 bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-card sm:rounded-2xl">
@@ -29,6 +37,7 @@ function ProductCard({ product, onImageClick, priority = false }: ProductCardPro
           </span>
         ) : (
           <img
+            ref={imgRef}
             src={assetUrl(product.thumbnail)}
             alt={`${product.name} — Arreglo floral de Floristería Rossi`}
             loading={priority ? 'eager' : 'lazy'}
@@ -36,8 +45,14 @@ function ProductCard({ product, onImageClick, priority = false }: ProductCardPro
             {...(priority ? { fetchpriority: 'high' as const } : {})}
             width="560"
             height="560"
-            onError={() => setHasImageError(true)}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            onLoad={() => setIsLoaded(true)}
+            onError={() => {
+              setIsLoaded(true)
+              setHasImageError(true)
+            }}
+            className={`absolute inset-0 h-full w-full object-cover transition-all duration-300 group-hover:scale-105 motion-reduce:transition-none ${
+              priority || isLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
           />
         )}
         <span

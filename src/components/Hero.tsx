@@ -83,7 +83,7 @@ function Hero() {
             </a>
           </div>
 
-          <div className="mt-5 flex w-full max-w-sm flex-col items-center gap-2 rounded-2xl border border-primary/15 bg-white/95 px-4 py-3 text-xs text-neutral-700 shadow-soft sm:mt-8 sm:max-w-md sm:gap-2.5 sm:px-6 sm:py-4 sm:text-sm">
+          <div className="animate-fade-up mt-5 flex w-full max-w-sm flex-col items-center gap-2 rounded-2xl border border-primary/15 bg-white/95 px-4 py-3 text-xs text-neutral-700 shadow-soft sm:mt-8 sm:max-w-md sm:gap-2.5 sm:px-6 sm:py-4 sm:text-sm">
             <div className="flex items-center justify-center gap-2 font-medium text-primary-dark">
               <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
               <span>{CONTACT.address}.</span>
