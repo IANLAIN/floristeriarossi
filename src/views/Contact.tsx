@@ -9,7 +9,11 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { buildDirectionsUrl } from '../utils/maps'
 
 function Contact() {
-  useDocumentTitle('Floristería Rossi - Contacto')
+  useDocumentTitle('Contacto | Floristería Rossi', {
+    description:
+      'Contacta a Floristería Rossi en Cartago, Valle del Cauca. Carrera 3 #10-57, Local 2. WhatsApp, Instagram y cómo llegar.',
+    canonicalPath: '/contacto',
+  })
 
   return (
     <section className="container-page flex flex-col items-center py-8 text-center sm:py-14 lg:py-16">
