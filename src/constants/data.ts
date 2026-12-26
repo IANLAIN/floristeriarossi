@@ -6,10 +6,12 @@ export const CONTACT: ContactInfo = {
   instagram: "https://www.instagram.com/floristeriarossi/",
   instagramHandle: "@floristeriarossi",
   address: "Carrera 3 #10-57 Local 2 Cartago, Valle",
+  // Horario tomado de Google Business. Fin de semana pendiente de confirmación:
+  // mantener showHours en false hasta que el negocio confirme el horario completo.
   hours: [
-    "Lunes a Sábado: 8:00 AM a 12:00 M y 2:00 PM a 6:00 PM",
-    "Domingos: 8:30 AM a 12:00 M"
+    "Lunes a viernes: 8:30 AM a 6:30 PM",
   ],
+  showHours: false,
 }
 
 export const CONTACT_PROFILES: ContactProfile[] = [

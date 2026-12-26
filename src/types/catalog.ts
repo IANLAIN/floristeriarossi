@@ -26,6 +26,7 @@ export interface ContactInfo {
   instagramHandle: string
   address: string
   hours: string[]
+  showHours: boolean
 }
 
 export interface ContactProfile {

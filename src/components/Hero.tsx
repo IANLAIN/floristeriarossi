@@ -1,7 +1,8 @@
-import { ArrowRight, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { ArrowRight, Instagram, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { CONTACT, CONTACT_PROFILES } from '../constants/data'
 import { assetUrl } from '../utils/assets'
+import { buildDirectionsUrl } from '../utils/maps'
 import { buildWhatsAppUrl } from '../utils/whatsapp'
 import { getButtonClasses } from './ui/Button'
 
@@ -80,6 +81,15 @@ function Hero() {
                 {CONTACT_PROFILES.map((profile) => profile.whatsappDisplay).join(' - ')}
               </span>
             </div>
+            <a
+              href={buildDirectionsUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary/25 bg-primary-soft/60 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:text-sm"
+            >
+              <Navigation className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+              Cómo llegar
+            </a>
           </div>
         </div>
       </div>
