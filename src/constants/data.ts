@@ -19,6 +19,7 @@ export const CONTACT_PROFILES: ContactProfile[] = [
     name: 'César Cardona Giraldo',
     role: 'Florista',
     photo: '/assets/images/cesar.webp',
+    photoClassName: 'object-center',
     whatsapp: '573205851765',
     whatsappDisplay: '3205851765',
     instagram: 'https://www.instagram.com/ccgcesarprado/',
@@ -26,7 +27,9 @@ export const CONTACT_PROFILES: ContactProfile[] = [
   },
   {
     name: 'Lucely Cardona Giraldo',
+    role: 'Propietaria',
     photo: '/assets/images/lucely.webp',
+    photoClassName: 'object-[50%_15%] scale-[1.18]',
     whatsapp: '573136591946',
     whatsappDisplay: '3136591946',
     instagram: 'https://www.instagram.com/cardona_lucely/',

@@ -33,6 +33,7 @@ export interface ContactProfile {
   name: string
   role?: string
   photo: string
+  photoClassName?: string
   whatsapp: string
   whatsappDisplay: string
   instagram: string
