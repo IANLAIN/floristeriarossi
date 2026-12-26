@@ -1,7 +1,10 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+// @ts-expect-error Helper ESM de Node sin @types/node en tsconfig.node.json
+import { computeImageHashes } from './scripts/assetHashes.mjs'
 
 const appVersion = Date.now().toString(36)
+const assetHashes = computeImageHashes() as Record<string, string>
 const SITE_URL = 'https://floristeriarossi.com'
 
 interface RoutePageMeta {
@@ -110,12 +113,34 @@ function routeHtmlPagesPlugin(): Plugin {
   }
 }
 
+function bannerPreloadHashPlugin(hashes: Record<string, string>): Plugin {
+  return {
+    name: 'banner-preload-hash',
+    apply: 'build',
+    transformIndexHtml(html) {
+      return html.replace(
+        /(<link\s+rel="preload"\s+as="image"\s+href=")(\/assets\/images\/banner[^"]*)(")/g,
+        (match, prefix: string, href: string, suffix: string) => {
+          const hash = hashes[href]
+          return hash ? `${prefix}${href}?h=${hash}${suffix}` : match
+        },
+      )
+    },
+  }
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), versionManifestPlugin(appVersion), routeHtmlPagesPlugin()],
+  plugins: [
+    react(),
+    versionManifestPlugin(appVersion),
+    bannerPreloadHashPlugin(assetHashes),
+    routeHtmlPagesPlugin(),
+  ],
   base: '/',
   define: {
     __APP_VERSION__: JSON.stringify(appVersion),
+    __ASSET_HASHES__: JSON.stringify(assetHashes),
   },
   server: {
     open: false,

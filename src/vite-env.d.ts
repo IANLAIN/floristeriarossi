@@ -3,6 +3,7 @@ import 'react'
 
 declare global {
   const __APP_VERSION__: string
+  const __ASSET_HASHES__: Record<string, string>
 }
 
 declare module 'react' {

@@ -4,6 +4,10 @@ import { assetUrl } from './assets'
 const RELOAD_GUARD_KEY = 'rossi_reloaded_version'
 const CHUNK_RELOAD_GUARD_KEY = 'rossi_chunk_reload_ts'
 const STORED_VERSION_KEY = 'rossi_app_version'
+const CHECK_COOLDOWN_MS = 5_000
+
+let activeCheckPromise: Promise<void> | null = null
+let lastCheckTimestamp = 0
 
 async function clearStaleBrowserCaches(): Promise<void> {
   try {
@@ -48,42 +52,58 @@ async function forceFreshReload(targetVersion?: string): Promise<void> {
 export async function checkForUpdates(): Promise<void> {
   if (import.meta.env.DEV) return
 
-  try {
-    const response = await fetch(`${assetUrl('/version.json', false)}?t=${Date.now()}`, {
-      cache: 'no-store',
-      headers: {
-        'Cache-Control': 'no-cache',
-        Pragma: 'no-cache',
-      },
-    })
-
-    if (!response.ok) return
-
-    const data = (await response.json()) as { version?: string }
-    const remoteVersion = data?.version
-
-    if (!remoteVersion || remoteVersion === __APP_VERSION__) {
-      try {
-        localStorage.setItem(STORED_VERSION_KEY, __APP_VERSION__)
-      } catch {
-        // Ignorar si localStorage está bloqueado
-      }
-      return
-    }
-
-    let alreadyReloadedForVersion = false
-    try {
-      alreadyReloadedForVersion = sessionStorage.getItem(RELOAD_GUARD_KEY) === remoteVersion
-    } catch {
-      alreadyReloadedForVersion = false
-    }
-
-    if (!alreadyReloadedForVersion) {
-      await forceFreshReload(remoteVersion)
-    }
-  } catch {
-    // Sin conexión o error transitorio: continuar con la versión actual
+  if (activeCheckPromise) {
+    return activeCheckPromise
   }
+
+  const now = Date.now()
+  if (lastCheckTimestamp > 0 && now - lastCheckTimestamp < CHECK_COOLDOWN_MS) {
+    return
+  }
+
+  lastCheckTimestamp = now
+  activeCheckPromise = (async () => {
+    try {
+      const response = await fetch(`${assetUrl('/version.json', false)}?t=${Date.now()}`, {
+        cache: 'no-store',
+        headers: {
+          'Cache-Control': 'no-cache',
+          Pragma: 'no-cache',
+        },
+      })
+
+      if (!response.ok) return
+
+      const data = (await response.json()) as { version?: string }
+      const remoteVersion = data?.version
+
+      if (!remoteVersion || remoteVersion === __APP_VERSION__) {
+        try {
+          localStorage.setItem(STORED_VERSION_KEY, __APP_VERSION__)
+        } catch {
+          // Ignorar si localStorage está bloqueado
+        }
+        return
+      }
+
+      let alreadyReloadedForVersion = false
+      try {
+        alreadyReloadedForVersion = sessionStorage.getItem(RELOAD_GUARD_KEY) === remoteVersion
+      } catch {
+        alreadyReloadedForVersion = false
+      }
+
+      if (!alreadyReloadedForVersion) {
+        await forceFreshReload(remoteVersion)
+      }
+    } catch {
+      // Sin conexión o error transitorio: continuar con la versión actual
+    } finally {
+      activeCheckPromise = null
+    }
+  })()
+
+  return activeCheckPromise
 }
 
 export function initVersionAutoRefresh(): void {

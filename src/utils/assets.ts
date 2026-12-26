@@ -24,9 +24,12 @@ export function assetUrl(path: string, withVersion = true): string {
     resolvedUrl = `${basePath}${normalizedPath}`
   }
 
-  if (withVersion && !import.meta.env.DEV && typeof __APP_VERSION__ !== 'undefined') {
-    const separator = resolvedUrl.includes('?') ? '&' : '?'
-    return `${resolvedUrl}${separator}v=${__APP_VERSION__}`
+  if (withVersion && !import.meta.env.DEV && typeof __ASSET_HASHES__ !== 'undefined') {
+    const hash = __ASSET_HASHES__[`/${normalizedPath}`]
+    if (hash) {
+      const separator = resolvedUrl.includes('?') ? '&' : '?'
+      return `${resolvedUrl}${separator}h=${hash}`
+    }
   }
 
   return resolvedUrl

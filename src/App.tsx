@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import MainLayout from './layouts/MainLayout'
 import PageLoader from './components/common/PageLoader'
@@ -10,9 +10,14 @@ const Contact = lazyWithReload(() => import('./views/Contact'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
+  const isFirstRender = useRef(true)
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
     void checkForUpdates()
   }, [pathname])
 
