@@ -22,6 +22,7 @@ function ImageModal({
   onPrevious,
   onNext,
 }: ImageModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const touchStartXRef = useRef<number | null>(null)
 
@@ -33,7 +34,35 @@ function ImageModal({
     const previousFocusedElement = document.activeElement as HTMLElement | null
     closeButtonRef.current?.focus()
 
+    const handleTrapTab = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || !dialogRef.current) return
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null)
+
+      if (focusable.length === 0) return
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement as HTMLElement | null
+
+      if (event.shiftKey) {
+        if (!active || !dialogRef.current.contains(active) || active === first) {
+          event.preventDefault()
+          last.focus()
+        }
+      } else if (!active || !dialogRef.current.contains(active) || active === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleTrapTab)
+
     return () => {
+      document.removeEventListener('keydown', handleTrapTab)
       previousFocusedElement?.focus?.()
     }
   }, [isOpen])
@@ -60,6 +89,7 @@ function ImageModal({
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-primary-dark/92 p-3 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
@@ -70,6 +100,9 @@ function ImageModal({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {`${product.name}, diseño ${currentIndex + 1} de ${totalCount}`}
+      </p>
       <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-center justify-between sm:inset-x-5 sm:top-5">
         <span className="rounded-full bg-black/40 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm">
           {currentIndex + 1} / {totalCount}
