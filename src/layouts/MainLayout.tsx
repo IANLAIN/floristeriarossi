@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Footer from '../components/layout/Footer'
 import Navbar from '../components/layout/Navbar'
 
 interface MainLayoutProps {
@@ -18,6 +19,7 @@ function MainLayout({ children }: MainLayoutProps) {
       <main id="contenido-principal" tabIndex={-1} className="w-full flex-1 focus:outline-none">
         {children}
       </main>
+      <Footer />
     </div>
   )
 }
