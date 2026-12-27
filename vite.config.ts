@@ -6,6 +6,8 @@ import { computeImageHashes } from './scripts/assetHashes.mjs'
 const appVersion = Date.now().toString(36)
 const assetHashes = computeImageHashes() as Record<string, string>
 const SITE_URL = 'https://floristeriarossi.com'
+const SHOP_MAPS_URL =
+  'https://www.google.com/maps/place/Florister%C3%ADa+Rossi/@4.7512724,-75.9120424,17z/data=!3m1!4b1!4m6!3m5!1s0x8e386f25c027c311:0x7e160440a9156e57!8m2!3d4.7512724!4d-75.9120424!16s%2Fg%2F11fj1gtwz1'
 
 interface RoutePageMeta {
   fileName: string
@@ -129,11 +131,21 @@ function bannerPreloadHashPlugin(hashes: Record<string, string>): Plugin {
   }
 }
 
+function shopMapsUrlPlugin(mapsUrl: string): Plugin {
+  return {
+    name: 'shop-maps-url',
+    transformIndexHtml(html) {
+      return html.replace(/__SHOP_MAPS_URL__/g, () => mapsUrl)
+    },
+  }
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     react(),
     versionManifestPlugin(appVersion),
+    shopMapsUrlPlugin(SHOP_MAPS_URL),
     bannerPreloadHashPlugin(assetHashes),
     routeHtmlPagesPlugin(),
   ],
@@ -141,6 +153,7 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(appVersion),
     __ASSET_HASHES__: JSON.stringify(assetHashes),
+    __SHOP_MAPS_URL__: JSON.stringify(SHOP_MAPS_URL),
   },
   server: {
     open: false,
